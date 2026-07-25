@@ -3,6 +3,7 @@ import { backendFetch } from '../../../lib/backend';
 import { updateTenant, setTenantAdmin, uploadTenantAsset } from '../../../lib/actions';
 import AppConfigEditor from '../../../components/AppConfigEditor';
 import FeaturesEditor from '../../../components/FeaturesEditor';
+import SubmitButton from '../../../components/SubmitButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -70,7 +71,7 @@ export default async function TenantDetailPage({ params, searchParams }) {
               </div>
             </div>
 
-            <div style={{ marginTop: 12 }}><button type="submit">Save admin</button></div>
+            <div style={{ marginTop: 12 }}><SubmitButton pendingText="Saving…">Save admin</SubmitButton></div>
           </div>
         </form>
 
@@ -95,7 +96,7 @@ export default async function TenantDetailPage({ params, searchParams }) {
                 <form action={uploadAsset}>
                   <input type="hidden" name="kind" value={a.kind} />
                   <input type="file" name="file" accept="image/png,image/jpeg" />
-                  <div style={{ marginTop: 8 }}><button type="submit">Upload {a.label.toLowerCase()}</button></div>
+                  <div style={{ marginTop: 8 }}><SubmitButton pendingText="Uploading…">Upload {a.label.toLowerCase()}</SubmitButton></div>
                 </form>
               </div>
             ))}
@@ -161,7 +162,7 @@ export default async function TenantDetailPage({ params, searchParams }) {
             <AppConfigEditor initial={JSON.stringify(tenant.appConfig || {}, null, 2)} />
           </div>
 
-          <button type="submit">Save changes</button>
+          <SubmitButton pendingText="Saving…">Save changes</SubmitButton>
         </form>
       </div>
     </>

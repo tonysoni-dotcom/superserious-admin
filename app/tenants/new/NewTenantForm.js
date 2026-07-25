@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { createTenant } from '../../../lib/actions';
-import AppConfigEditor from '../../../components/AppConfigEditor';
+import AppConfigEditor from "../../../components/AppConfigEditor";
+import SubmitButton from "../../../components/SubmitButton";
 import FeaturesEditor from '../../../components/FeaturesEditor';
 
 // Sanitize a tenant id: lowercase, spaces→hyphens, strip anything but [a-z0-9-].
@@ -118,7 +119,7 @@ export default function NewTenantForm({ error }) {
       <div className="muted" style={{ marginBottom: 12 }}>
         Anything left blank is defaulted server-side (bundle ids, app group, shared backend URLs).
       </div>
-      <button type="submit">Create tenant</button>
+      <SubmitButton pendingText="Creating…">Create tenant</SubmitButton>
     </form>
   );
 }

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import baseConfig from '../base-config.json';
 import { deepMerge, rgba, fontCss, hex6 } from '../lib/config';
+import ColorField from './ColorField';
 
 // Approximate icon glyphs for the tab bar (the app uses Ionicons; this is a color/layout
 // preview, so emoji stand-ins are fine).
@@ -119,10 +120,7 @@ export default function Preview({ overrides, onColorChange }) {
     return (
       <div style={{ textAlign: 'center' }}>
         {onColorChange ? (
-          <input type="color" value={hex6(color)} onChange={(e) => onColorChange(colorKey, e.target.value)}
-            title={`${label} — click to pick`}
-            style={{ width: 40, height: 40, padding: 0, borderRadius: 8, cursor: 'pointer',
-              border: `1px solid ${rgba('#ffffff', 0.15)}`, background: 'none' }} />
+          <ColorField value={hex6(color)} onChange={(v) => onColorChange(colorKey, v)} title={`${label} — click to pick`} />
         ) : (
           <div style={{ width: 40, height: 40, borderRadius: 8, background: color, border: `1px solid ${rgba('#ffffff', 0.15)}` }} />
         )}

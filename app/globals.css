@@ -28,3 +28,4 @@ button, .btn {
 button.secondary, .btn.secondary { background: #22232b; color: #e8e8ea; }
 .err { color: #ff6b6b; font-size: 13px; margin-top: 8px; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+@keyframes spin { to { transform: rotate(360deg); } }

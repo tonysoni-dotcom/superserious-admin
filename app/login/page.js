@@ -1,4 +1,5 @@
 import { login } from '../../lib/actions';
+import SubmitButton from '../../components/SubmitButton';
 
 export default function LoginPage({ searchParams }) {
   return (
@@ -10,7 +11,7 @@ export default function LoginPage({ searchParams }) {
         <input id="token" name="token" type="password" autoFocus autoComplete="off" />
         {searchParams?.error ? <div className="err">Invalid token.</div> : null}
         <div style={{ marginTop: 16 }}>
-          <button type="submit">Sign in</button>
+          <SubmitButton pendingText="Signing in…">Sign in</SubmitButton>
         </div>
       </form>
     </div>

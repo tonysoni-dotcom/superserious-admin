@@ -129,6 +129,7 @@ export default async function TenantDetailPage({ params, searchParams }) {
             <textarea id="features" name="features" defaultValue={JSON.stringify(tenant.features || {}, null, 2)} />
 
             <label htmlFor="appConfig">appConfig / branding (JSON)</label>
+            <div className="muted">Overrides merged over the base config — specify only what differs.</div>
             <textarea id="appConfig" name="appConfig" defaultValue={JSON.stringify(tenant.appConfig || {}, null, 2)} />
           </div>
 

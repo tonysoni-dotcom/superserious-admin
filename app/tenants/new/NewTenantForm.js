@@ -111,7 +111,9 @@ export default function NewTenantForm({ error }) {
 
       <div className="card">
         <label htmlFor="appConfig">appConfig / branding (JSON)</label>
-        <textarea id="appConfig" name="appConfig" defaultValue={'{}'} />
+        <div className="muted">Overrides merged over the base config — specify only what differs. Leave {'{}'} to use the base as-is.</div>
+        <textarea id="appConfig" name="appConfig"
+          defaultValue={'{\n  "branding": { "appName": "Acme" },\n  "theme": { "accent": "#16a34a" }\n}'} />
       </div>
 
       {error ? <div className="err">{error}</div> : null}

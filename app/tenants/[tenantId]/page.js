@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { backendFetch } from '../../../lib/backend';
 import { updateTenant, setTenantAdmin, uploadTenantAsset } from '../../../lib/actions';
+import AppConfigEditor from './AppConfigEditor';
 
 export const dynamic = 'force-dynamic';
 
@@ -157,9 +158,7 @@ export default async function TenantDetailPage({ params, searchParams }) {
             <label htmlFor="features">features (JSON)</label>
             <textarea id="features" name="features" defaultValue={JSON.stringify(tenant.features || {}, null, 2)} />
 
-            <label htmlFor="appConfig">appConfig / branding (JSON)</label>
-            <div className="muted">Overrides merged over the base config — specify only what differs.</div>
-            <textarea id="appConfig" name="appConfig" defaultValue={JSON.stringify(tenant.appConfig || {}, null, 2)} />
+            <AppConfigEditor initial={JSON.stringify(tenant.appConfig || {}, null, 2)} />
           </div>
 
           <button type="submit">Save changes</button>

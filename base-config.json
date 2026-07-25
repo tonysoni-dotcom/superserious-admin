@@ -1,0 +1,174 @@
+{
+  "version": "7.2",
+  "branding": {
+    "appName": "superserious"
+  },
+  "planningConfig": {
+    "enabled": true,
+    "surfaceName": "Gatherings",
+    "planLabel": "Event",
+    "planLabelPlural": "Events",
+    "verb": "meet up",
+    "capture": {
+      "enabled": true,
+      "methods": ["text", "link"]
+    },
+    "commitVerb": "I'm in",
+    "commitOptions": [
+      { "state": "committed", "label": "I'm in" },
+      { "state": "interested", "label": "Tentative" },
+      { "state": "declined", "label": "Regrets" }
+    ],
+    "defaultCadence": { "freq": "weekly", "interval": 1 },
+    "cadenceOptions": [
+      { "label": "Weekly", "freq": "weekly", "interval": 1 },
+      { "label": "Every 2 weeks", "freq": "biweekly", "interval": 1 },
+      { "label": "Monthly", "freq": "monthly", "interval": 1 }
+    ],
+    "roleTemplates": [
+      { "label": "Host", "capacity": 1 },
+      { "label": "Topic lead", "capacity": 1 },
+      { "label": "Note-taker", "capacity": 1 },
+      { "label": "Bring snacks", "capacity": 2 },
+      { "label": "Drive", "capacity": 2 }
+    ],
+    "defaultNorms": [],
+    "enabledCapabilities": ["reminders", "offers"],
+    "visibilityDefault": "community",
+    "copy": {
+      "emptyState": "Nothing on the calendar yet. Start something — a community is what a community does.",
+      "captureCta": "Add an event",
+      "makeStandingPrompt": "Standing events are how a one-off becomes a habit the whole community keeps."
+    }
+  },
+  "theme": {
+    "accent": "#4a90ff",
+    "bg": "#0c0c10",
+    "nav": "#14141c",
+    "card": "#161620",
+    "text": "#ffffff",
+    "cardStyle": "gradient",
+    "radius": 14,
+    "navOpacity": 0.55,
+    "globalFont": "System",
+    "cardTitleFont": "Georgia",
+    "cardBodyFont": "System",
+    "titleSize": 24,
+    "bodySize": 17,
+    "filterSize": 13,
+    "iconSize": 22,
+    "avatarSize": 40,
+    "timestampSize": 12,
+    "timestampAlign": "left",
+    "typography": {
+      "textXS": 10,
+      "textSM": 11,
+      "textCaption": 12,
+      "textLabel": 13,
+      "textBase": 14,
+      "textBody": 16,
+      "textContent": 17,
+      "textEmphasis": 18,
+      "textSubtitle": 20,
+      "textScreenTitle": 22,
+      "textHeading": 25,
+      "textCode": 28,
+      "textDisplay": 30,
+      "textJumbo": 40
+    }
+  },
+  "navSections": [
+    {
+      "id": "s1",
+      "type": "article",
+      "label": "Home",
+      "icon": "home",
+      "levels": [
+        { "level": 1, "cardType": "article-list", "drillsToLevel2": true },
+        { "level": 2, "cardType": "article", "drillsToLevel2": false }
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "chat",
+      "label": "Chat",
+      "icon": "chatbubble",
+      "levels": [
+        { "level": 1, "cardType": "chat-list", "drillsToLevel2": true },
+        { "level": 2, "cardType": "chat", "drillsToLevel2": false }
+      ]
+    },
+    {
+      "id": "s3",
+      "type": "coach",
+      "label": "TACO",
+      "icon": "_taco",
+      "levels": [
+        { "level": 1, "cardType": "coach", "drillsToLevel2": false }
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "community",
+      "label": "Community",
+      "icon": "chatbubbles",
+      "levels": [
+        { "level": 1, "cardType": "community-list", "drillsToLevel2": true },
+        { "level": 2, "cardType": "community-post", "drillsToLevel2": false }
+      ]
+    },
+    {
+      "id": "s5",
+      "type": "profile",
+      "label": "Profile",
+      "icon": "person",
+      "levels": [
+        { "level": 1, "cardType": "profile", "drillsToLevel2": false }
+      ]
+    }
+  ],
+  "cards": {
+    "article-list": {
+      "imagePosition": "full-width",
+      "heroSize": "large",
+      "avatarPosition": "none",
+      "avatarShowName": true,
+      "avatarSize": 28,
+      "selectedIcons": ["ion-heart", "ion-chatbubble"],
+      "iconAlignments": { "ion-heart": "right", "ion-chatbubble": "right" },
+      "iconCounters": { "ion-heart": "", "ion-chatbubble": "" }
+    },
+    "article": {},
+    "chat-list": {
+      "avatarShowName": true,
+      "avatarSize": 50,
+      "chatAvatarShape": "circle",
+      "chatListAvatarPos": "left"
+    },
+    "chat": {
+      "avatarShowName": true,
+      "chatAvatarPos": "left"
+    },
+    "community-list": {
+      "avatarSize": 40,
+      "commListAvatarPos": "left"
+    },
+    "community-post": {
+      "commListAvatarPos": "left"
+    },
+    "profile": {
+      "avatarBg": false,
+      "showInviteCard": true
+    },
+    "coach": {
+      "coachTotalQ": 5
+    }
+  },
+  "filters": [
+    { "id": "f2", "label": "Saved", "color": "#ff5c3a", "tracksAccent": true },
+    { "id": "f3", "label": "Shared", "color": "#00c9ff" }
+  ],
+  "filterDisplay": "pill",
+  "dynamicBg": "dino",
+  "gradientBg": null
+}

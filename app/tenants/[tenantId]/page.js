@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { backendFetch } from '../../../lib/backend';
 import { updateTenant, setTenantAdmin, uploadTenantAsset } from '../../../lib/actions';
 import AppConfigEditor from '../../../components/AppConfigEditor';
+import FeaturesEditor from '../../../components/FeaturesEditor';
 
 export const dynamic = 'force-dynamic';
 
@@ -155,8 +156,7 @@ export default async function TenantDetailPage({ params, searchParams }) {
               </div>
             </div>
 
-            <label htmlFor="features">features (JSON)</label>
-            <textarea id="features" name="features" defaultValue={JSON.stringify(tenant.features || {}, null, 2)} />
+            <FeaturesEditor initial={JSON.stringify(tenant.features || {})} />
 
             <AppConfigEditor initial={JSON.stringify(tenant.appConfig || {}, null, 2)} />
           </div>

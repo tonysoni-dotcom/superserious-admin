@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import baseConfig from '../base-config.json';
-import { deepMerge, rgba, fontCss } from '../lib/config';
+import { deepMerge, rgba, fontCss, hex6 } from '../lib/config';
 
 // Approximate icon glyphs for the tab bar (the app uses Ionicons; this is a color/layout
 // preview, so emoji stand-ins are fine).
@@ -16,7 +16,7 @@ const glyph = (name) => ICONS[name] || '●';
 
 const SCREENS = ['Feed', 'Detail', 'Palette'];
 
-export default function Preview({ overrides }) {
+export default function Preview({ overrides, onColorChange }) {
   const [screen, setScreen] = useState('Feed');
 
   // Resolve full config = base + tenant overrides (same as the app).
@@ -112,23 +112,35 @@ export default function Preview({ overrides }) {
     </div>
   );
 
-  const Swatch = ({ label, color }) => (
-    <div style={{ textAlign: 'center' }}>
-      <div style={{ width: 40, height: 40, borderRadius: 8, background: color, border: `1px solid ${rgba('#ffffff', 0.15)}` }} />
-      <div style={{ color: rgba(t.text, 0.55), fontSize: 9, marginTop: 4 }}>{label}</div>
-      <div style={{ color: rgba(t.text, 0.35), fontSize: 8 }}>{typeof color === 'string' ? color : ''}</div>
-    </div>
-  );
+  // Each swatch is an actual color picker when onColorChange is provided — picking a color
+  // writes theme.<key> back into the config (and updates the whole preview live).
+  const Swatch = ({ label, colorKey }) => {
+    const color = t[colorKey];
+    return (
+      <div style={{ textAlign: 'center' }}>
+        {onColorChange ? (
+          <input type="color" value={hex6(color)} onChange={(e) => onColorChange(colorKey, e.target.value)}
+            title={`${label} — click to pick`}
+            style={{ width: 40, height: 40, padding: 0, borderRadius: 8, cursor: 'pointer',
+              border: `1px solid ${rgba('#ffffff', 0.15)}`, background: 'none' }} />
+        ) : (
+          <div style={{ width: 40, height: 40, borderRadius: 8, background: color, border: `1px solid ${rgba('#ffffff', 0.15)}` }} />
+        )}
+        <div style={{ color: rgba(t.text, 0.55), fontSize: 9, marginTop: 4 }}>{label}</div>
+        <div style={{ color: rgba(t.text, 0.35), fontSize: 8 }}>{typeof color === 'string' ? color : ''}</div>
+      </div>
+    );
+  };
 
   const Palette = () => (
     <div style={{ padding: 14, paddingBottom: 64 }}>
-      <div style={{ color: rgba(t.text, 0.55), fontSize: 11, fontWeight: 700, letterSpacing: 0.5, marginBottom: 8 }}>COLORS</div>
+      <div style={{ color: rgba(t.text, 0.55), fontSize: 11, fontWeight: 700, letterSpacing: 0.5, marginBottom: 8 }}>COLORS {onColorChange ? '(tap to edit)' : ''}</div>
       <div style={{ display: 'flex', gap: 10, marginBottom: 16 }}>
-        <Swatch label="accent" color={t.accent} />
-        <Swatch label="bg" color={t.bg} />
-        <Swatch label="nav" color={t.nav} />
-        <Swatch label="card" color={t.card} />
-        <Swatch label="text" color={t.text} />
+        <Swatch label="accent" colorKey="accent" />
+        <Swatch label="bg" colorKey="bg" />
+        <Swatch label="nav" colorKey="nav" />
+        <Swatch label="card" colorKey="card" />
+        <Swatch label="text" colorKey="text" />
       </div>
       <div style={{ color: rgba(t.text, 0.55), fontSize: 11, fontWeight: 700, letterSpacing: 0.5, marginBottom: 8 }}>BUTTONS</div>
       <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>

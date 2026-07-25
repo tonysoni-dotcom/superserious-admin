@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { createTenant } from '../../../lib/actions';
 import AppConfigEditor from '../../../components/AppConfigEditor';
+import FeaturesEditor from '../../../components/FeaturesEditor';
 
 // Sanitize a tenant id: lowercase, spaces→hyphens, strip anything but [a-z0-9-].
 const slug = (v) => (v || '').toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
@@ -89,8 +90,7 @@ export default function NewTenantForm({ error }) {
           </div>
         </div>
 
-        <label htmlFor="features">features (JSON)</label>
-        <textarea id="features" name="features" defaultValue={'{}'} />
+        <FeaturesEditor initial={'{}'} />
       </div>
 
       <div className="card">

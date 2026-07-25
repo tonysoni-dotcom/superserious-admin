@@ -20,6 +20,14 @@ export default function AppConfigEditor({ initial }) {
     else { setError(null); setParsed(p); }
   };
 
+  // A color picker in the preview writes theme.<key> into the overrides and syncs the JSON.
+  const onColorChange = (key, value) => {
+    const next = { ...parsed, theme: { ...(parsed.theme || {}), [key]: value } };
+    setParsed(next);
+    setText(JSON.stringify(next, null, 2));
+    setError(null);
+  };
+
   return (
     <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', alignItems: 'flex-start' }}>
       <div style={{ flex: '1 1 320px', minWidth: 300 }}>
@@ -29,8 +37,8 @@ export default function AppConfigEditor({ initial }) {
         {error ? <div className="err">{error}</div> : null}
       </div>
       <div>
-        <div className="muted" style={{ marginBottom: 8 }}>Live theme preview (approximate)</div>
-        <Preview overrides={parsed} />
+        <div className="muted" style={{ marginBottom: 8 }}>Live theme preview — Palette colors are editable</div>
+        <Preview overrides={parsed} onColorChange={onColorChange} />
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { backendFetch } from '../../../lib/backend';
 import { updateTenant, setTenantAdmin, uploadTenantAsset } from '../../../lib/actions';
-import AppConfigEditor from './AppConfigEditor';
+import AppConfigEditor from '../../../components/AppConfigEditor';
 
 export const dynamic = 'force-dynamic';
 

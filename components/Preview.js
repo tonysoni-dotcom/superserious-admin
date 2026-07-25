@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import baseConfig from '../../../base-config.json';
-import { deepMerge, rgba } from '../../../lib/config';
+import baseConfig from '../base-config.json';
+import { deepMerge, rgba, fontCss } from '../lib/config';
 
 // Approximate icon glyphs for the tab bar (the app uses Ionicons; this is a color/layout
 // preview, so emoji stand-ins are fine).
@@ -36,8 +36,9 @@ export default function Preview({ overrides }) {
     : t.cardStyle === 'glass' ? rgba(t.card, 0.7)
     : t.card;
   const radius = (t.radius || 14);
-  const titleFont = t.cardTitleFont || t.globalFont || 'inherit';
-  const bodyFont = t.cardBodyFont || t.globalFont || 'inherit';
+  const baseFont = fontCss(t.globalFont);                     // default for all text
+  const titleFont = fontCss(t.cardTitleFont || t.globalFont); // titles
+  const bodyFont = fontCss(t.cardBodyFont || t.globalFont);   // body copy
 
   const TabBar = () => (
     <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, display: 'flex',
@@ -146,7 +147,7 @@ export default function Preview({ overrides }) {
       </div>
       <div style={{ color: rgba(t.text, 0.55), fontSize: 11, fontWeight: 700, letterSpacing: 0.5, marginBottom: 8 }}>TEXT TIERS</div>
       {[['pt100', 1], ['pt80', 0.8], ['pt55', 0.55], ['pt35', 0.35]].map(([n, a]) => (
-        <div key={n} style={{ color: rgba(t.text, a), fontSize: 14, fontFamily: bodyFont }}>{n} — the quick brown fox</div>
+        <div key={n} style={{ color: rgba(t.text, a), fontSize: 14 }}>{n} — the quick brown fox</div>
       ))}
     </div>
   );
@@ -160,22 +161,18 @@ export default function Preview({ overrides }) {
               background: screen === s ? '#4a90ff' : '#22232b', color: '#fff', border: 0, cursor: 'pointer' }}>{s}</button>
         ))}
       </div>
-      {/* Phone frame */}
+      {/* Phone frame — screen background is theme.bg (the app's real background; the dino
+          layer is a transparent overlay on top of it). */}
       <div style={{ width: 300, height: 600, borderRadius: 28, padding: 8, background: '#000',
         border: '1px solid #2a2b34', boxShadow: '0 8px 30px rgba(0,0,0,0.5)' }}>
         <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: 22, overflow: 'hidden',
-          background: t.bg, color: t.text }}>
+          background: t.bg, color: t.text, fontFamily: baseFont }}>
           {screen === 'Feed' && <Feed />}
           {screen === 'Detail' && <Detail />}
           {screen === 'Palette' && <Palette />}
           <TabBar />
         </div>
       </div>
-      {cfg.dynamicBg === 'dino' && (
-        <div className="muted" style={{ fontSize: 11, marginTop: 6, maxWidth: 300 }}>
-          Preview uses a flat background; the app renders the animated “{cfg.dynamicBg}” background behind everything.
-        </div>
-      )}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { backendFetch } from '../../../lib/backend';
-import { updateTenant, setTenantAdmin, uploadTenantAsset } from '../../../lib/actions';
+import { updateTenant, setTenantAdmin, uploadTenantAsset, removeTenantAsset } from '../../../lib/actions';
+import IntroVideoUploader from '../../../components/IntroVideoUploader';
 import AppConfigEditor from '../../../components/AppConfigEditor';
 import FeaturesEditor from '../../../components/FeaturesEditor';
 import SubmitButton from '../../../components/SubmitButton';
@@ -100,6 +101,10 @@ export default async function TenantDetailPage({ params, searchParams }) {
                 </form>
               </div>
             ))}
+          </div>
+          <div style={{ marginTop: 16, borderTop: '1px solid #22232b', paddingTop: 16 }}>
+            <IntroVideoUploader tenantId={tenant.tenantId} currentUrl={tenant.introVideoUrl}
+              removeAction={removeTenantAsset.bind(null, tenant.tenantId)} />
           </div>
         </div>
 

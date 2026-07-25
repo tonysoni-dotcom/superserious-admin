@@ -183,6 +183,9 @@ export default function Preview({ overrides, onColorChange }) {
           <TabBar />
         </div>
       </div>
+      <div className="muted" style={{ fontSize: 11, marginTop: 6, maxWidth: 300 }}>
+        The bg color shows only when the “Dino background” feature is off; otherwise the app renders the animated dino sky over it.
+      </div>
     </div>
   );
 }

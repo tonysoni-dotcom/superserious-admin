@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { backendFetch } from '../../../lib/backend';
-import { updateTenant, setTenantAdmin } from '../../../lib/actions';
+import { updateTenant, setTenantAdmin, uploadTenantAsset } from '../../../lib/actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,6 +18,7 @@ export default async function TenantDetailPage({ params, searchParams }) {
   const { tenant, adminUser } = await res.json();
   const save = updateTenant.bind(null, tenantId);
   const saveAdmin = setTenantAdmin.bind(null, tenantId);
+  const uploadAsset = uploadTenantAsset.bind(null, tenantId);
   const runtime = tenant.runtime || {};
 
   return (
@@ -31,7 +32,7 @@ export default async function TenantDetailPage({ params, searchParams }) {
       </header>
 
       <div className="wrap">
-        {searchParams?.saved ? <div className="muted" style={{ color: '#4ade80', marginBottom: 8 }}>{searchParams.saved === 'admin' ? 'Admin updated.' : 'Saved.'}</div> : null}
+        {searchParams?.saved ? <div className="muted" style={{ color: '#4ade80', marginBottom: 8 }}>{searchParams.saved === 'admin' ? 'Admin updated.' : searchParams.saved === 'asset' ? 'Asset uploaded.' : 'Saved.'}</div> : null}
         {searchParams?.error ? <div className="err">{searchParams.error}</div> : null}
 
         {/* Tenant admin */}
@@ -70,6 +71,34 @@ export default async function TenantDetailPage({ params, searchParams }) {
             <div style={{ marginTop: 12 }}><button type="submit">Save admin</button></div>
           </div>
         </form>
+
+        {/* App assets (icon / splash) — baked into the native build via hydrate */}
+        <div className="card">
+          <div style={{ fontWeight: 600, marginBottom: 4 }}>App assets</div>
+          <div className="muted" style={{ marginBottom: 12 }}>
+            Icon (1024×1024 PNG, no transparency) &amp; splash. Applied at build time — not visible in dev.
+          </div>
+          <div className="grid2">
+            {[
+              { kind: 'icon', label: 'App icon', url: tenant.iconUrl },
+              { kind: 'splash', label: 'Splash image', url: tenant.splashUrl },
+            ].map((a) => (
+              <div key={a.kind} style={{ marginBottom: 8 }}>
+                <div className="muted">{a.label}</div>
+                {a.url ? (
+                  <img src={a.url} alt={a.label} style={{ width: 72, height: 72, objectFit: 'cover', borderRadius: 12, border: '1px solid #22232b', margin: '6px 0' }} />
+                ) : (
+                  <div className="muted" style={{ margin: '6px 0' }}>none uploaded</div>
+                )}
+                <form action={uploadAsset}>
+                  <input type="hidden" name="kind" value={a.kind} />
+                  <input type="file" name="file" accept="image/png,image/jpeg" />
+                  <div style={{ marginTop: 8 }}><button type="submit">Upload {a.label.toLowerCase()}</button></div>
+                </form>
+              </div>
+            ))}
+          </div>
+        </div>
 
         <form action={save}>
           <div className="card">

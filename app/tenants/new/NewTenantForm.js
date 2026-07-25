@@ -111,9 +111,9 @@ export default function NewTenantForm({ error }) {
 
       <div className="card">
         <label htmlFor="appConfig">appConfig / branding (JSON)</label>
-        <div className="muted">Overrides merged over the base config — specify only what differs. Leave {'{}'} to use the base as-is.</div>
+        <div className="muted">Overrides merged over the base config — specify only what differs. Leave {'{}'} to use the base as-is. Set theme.timeAdaptiveAccent:false to show your brand accent (otherwise the dino sky drives it).</div>
         <textarea id="appConfig" name="appConfig"
-          defaultValue={'{\n  "branding": { "appName": "Acme" },\n  "theme": { "accent": "#16a34a" }\n}'} />
+          defaultValue={'{\n  "theme": { "accent": "#16a34a", "timeAdaptiveAccent": false }\n}'} />
       </div>
 
       {error ? <div className="err">{error}</div> : null}

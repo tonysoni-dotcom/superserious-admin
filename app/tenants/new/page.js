@@ -58,7 +58,26 @@ export default function NewTenantPage({ searchParams }) {
 
             <label htmlFor="features">features (JSON)</label>
             <textarea id="features" name="features" defaultValue={'{}'} />
+          </div>
 
+          <div className="card">
+            <div style={{ fontWeight: 600, marginBottom: 4 }}>Tenant admin (optional)</div>
+            <div className="muted">Provisions a real user who can log into the app (role: tenant_admin) and is the sender of welcome messages. Requires all three.</div>
+            <label htmlFor="adminName">Admin name</label>
+            <input id="adminName" name="adminName" placeholder="Jane Doe" />
+            <div className="grid2">
+              <div>
+                <label htmlFor="adminEmail">Admin email</label>
+                <input id="adminEmail" name="adminEmail" type="email" placeholder="jane@acme.com" />
+              </div>
+              <div>
+                <label htmlFor="adminPhone">Admin phone (E.164)</label>
+                <input id="adminPhone" name="adminPhone" placeholder="+15551234567" />
+              </div>
+            </div>
+          </div>
+
+          <div className="card">
             <label htmlFor="appConfig">appConfig / branding (JSON)</label>
             <textarea id="appConfig" name="appConfig" defaultValue={'{}'} />
           </div>

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { backendFetch } from '../../../lib/backend';
-import { updateTenant } from '../../../lib/actions';
+import { updateTenant, setTenantAdmin } from '../../../lib/actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,8 +15,9 @@ export default async function TenantDetailPage({ params, searchParams }) {
       </div>
     );
   }
-  const { tenant } = await res.json();
+  const { tenant, adminUser } = await res.json();
   const save = updateTenant.bind(null, tenantId);
+  const saveAdmin = setTenantAdmin.bind(null, tenantId);
   const runtime = tenant.runtime || {};
 
   return (
@@ -30,8 +31,45 @@ export default async function TenantDetailPage({ params, searchParams }) {
       </header>
 
       <div className="wrap">
-        {searchParams?.saved ? <div className="muted" style={{ color: '#4ade80', marginBottom: 8 }}>Saved.</div> : null}
+        {searchParams?.saved ? <div className="muted" style={{ color: '#4ade80', marginBottom: 8 }}>{searchParams.saved === 'admin' ? 'Admin updated.' : 'Saved.'}</div> : null}
         {searchParams?.error ? <div className="err">{searchParams.error}</div> : null}
+
+        {/* Tenant admin */}
+        <form action={saveAdmin}>
+          <div className="card">
+            <div style={{ fontWeight: 600, marginBottom: 4 }}>Tenant admin</div>
+            {adminUser ? (
+              <div className="muted" style={{ marginBottom: 8 }}>
+                Current: <b>{adminUser.name}</b> · {adminUser.email} · <span className="pill">{adminUser.role}</span>
+              </div>
+            ) : (
+              <div className="muted" style={{ marginBottom: 8 }}>No admin assigned yet.</div>
+            )}
+
+            <label htmlFor="mode">Assign by</label>
+            <select id="mode" name="mode" defaultValue="existing">
+              <option value="existing">Promote existing member (by email)</option>
+              <option value="provision">Provision new admin user</option>
+            </select>
+
+            <label htmlFor="adminEmailA">Email</label>
+            <input id="adminEmailA" name="email" type="email" placeholder="admin@tenant.com" />
+
+            <div className="muted" style={{ marginTop: 4 }}>Name + phone are only needed when provisioning a new user:</div>
+            <div className="grid2">
+              <div>
+                <label htmlFor="adminNameA">Name</label>
+                <input id="adminNameA" name="name" placeholder="Jane Doe" />
+              </div>
+              <div>
+                <label htmlFor="adminPhoneA">Phone (E.164)</label>
+                <input id="adminPhoneA" name="phone" placeholder="+15551234567" />
+              </div>
+            </div>
+
+            <div style={{ marginTop: 12 }}><button type="submit">Save admin</button></div>
+          </div>
+        </form>
 
         <form action={save}>
           <div className="card">

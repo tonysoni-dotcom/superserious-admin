@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { backendFetch } from '../../../lib/backend';
-import { updateTenant, setTenantAdmin, uploadTenantAsset, removeTenantAsset } from '../../../lib/actions';
+import { updateTenant, setTenantAdmin, uploadTenantAsset, removeTenantAsset, uploadAppCredentials } from '../../../lib/actions';
 import IntroVideoUploader from '../../../components/IntroVideoUploader';
 import AppConfigEditor from '../../../components/AppConfigEditor';
 import FeaturesEditor from '../../../components/FeaturesEditor';
+import ProvisionApp from '../../../components/ProvisionApp';
 import SubmitButton from '../../../components/SubmitButton';
 
 export const dynamic = 'force-dynamic';
@@ -23,6 +24,7 @@ export default async function TenantDetailPage({ params, searchParams }) {
   const save = updateTenant.bind(null, tenantId);
   const saveAdmin = setTenantAdmin.bind(null, tenantId);
   const uploadAsset = uploadTenantAsset.bind(null, tenantId);
+  const saveCredentials = uploadAppCredentials.bind(null, tenantId);
   const runtime = tenant.runtime || {};
 
   return (
@@ -36,7 +38,7 @@ export default async function TenantDetailPage({ params, searchParams }) {
       </header>
 
       <div className="wrap">
-        {searchParams?.saved ? <div className="muted" style={{ color: '#4ade80', marginBottom: 8 }}>{searchParams.saved === 'admin' ? 'Admin updated.' : searchParams.saved === 'asset' ? 'Asset uploaded.' : 'Saved.'}</div> : null}
+        {searchParams?.saved ? <div className="muted" style={{ color: '#4ade80', marginBottom: 8 }}>{searchParams.saved === 'admin' ? 'Admin updated.' : searchParams.saved === 'asset' ? 'Asset uploaded.' : searchParams.saved === 'credentials' ? 'Credentials encrypted & stored.' : 'Saved.'}</div> : null}
         {searchParams?.error ? <div className="err">{searchParams.error}</div> : null}
 
         {/* Tenant admin */}
@@ -75,6 +77,9 @@ export default async function TenantDetailPage({ params, searchParams }) {
             <div style={{ marginTop: 12 }}><SubmitButton pendingText="Saving…">Save admin</SubmitButton></div>
           </div>
         </form>
+
+        {/* Provision App — store credentials (Apple .p8 / Google Play JSON), KMS-encrypted */}
+        <ProvisionApp tenantId={tenantId} creds={tenant.appCredentials || {}} action={saveCredentials} />
 
         {/* App assets (icon / splash) — baked into the native build via hydrate */}
         <div className="card">

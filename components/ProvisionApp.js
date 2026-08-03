@@ -60,6 +60,7 @@ export default function ProvisionApp({ tenantId, creds = {}, action, buildAction
         {apple ? (
           <div className="muted" style={{ marginBottom: 8 }}>
             Stored — Key ID <b>{apple.keyId}</b> · Issuer <b>{apple.issuerId}</b>
+            {apple.teamId ? <> · Team <b>{apple.teamId}</b></> : ''}
             {apple.updatedAt ? ` · updated ${new Date(apple.updatedAt).toLocaleDateString()}` : ''}. Upload again to replace.
           </div>
         ) : null}
@@ -75,6 +76,8 @@ export default function ProvisionApp({ tenantId, creds = {}, action, buildAction
               <input id="issuerId" name="issuerId" placeholder="6a0b1c2d-…" defaultValue={apple?.issuerId || ''} />
             </div>
           </div>
+          <label htmlFor="teamId" style={{ marginTop: 8 }}>Apple Team ID <span className="muted">(client's Developer Membership page — 10 chars)</span></label>
+          <input id="teamId" name="teamId" placeholder="6WUS3V9R27" defaultValue={apple?.teamId || ''} />
           <label htmlFor="p8" style={{ marginTop: 8 }}>.p8 API key file</label>
           <input id="p8" name="p8" type="file" accept=".p8,application/x-pem-file,text/plain" />
           <div style={{ marginTop: 10 }}><SubmitButton pendingText="Encrypting…">Save Apple credentials</SubmitButton></div>

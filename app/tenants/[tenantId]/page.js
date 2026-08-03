@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { backendFetch } from '../../../lib/backend';
-import { updateTenant, setTenantAdmin, uploadTenantAsset, removeTenantAsset, uploadAppCredentials } from '../../../lib/actions';
+import { updateTenant, setTenantAdmin, uploadTenantAsset, removeTenantAsset, uploadAppCredentials, dispatchBuild } from '../../../lib/actions';
 import IntroVideoUploader from '../../../components/IntroVideoUploader';
 import AppConfigEditor from '../../../components/AppConfigEditor';
 import FeaturesEditor from '../../../components/FeaturesEditor';
@@ -25,6 +25,7 @@ export default async function TenantDetailPage({ params, searchParams }) {
   const saveAdmin = setTenantAdmin.bind(null, tenantId);
   const uploadAsset = uploadTenantAsset.bind(null, tenantId);
   const saveCredentials = uploadAppCredentials.bind(null, tenantId);
+  const buildTenant = dispatchBuild.bind(null, tenantId);
   const runtime = tenant.runtime || {};
 
   return (
@@ -38,7 +39,7 @@ export default async function TenantDetailPage({ params, searchParams }) {
       </header>
 
       <div className="wrap">
-        {searchParams?.saved ? <div className="muted" style={{ color: '#4ade80', marginBottom: 8 }}>{searchParams.saved === 'admin' ? 'Admin updated.' : searchParams.saved === 'asset' ? 'Asset uploaded.' : searchParams.saved === 'credentials' ? 'Credentials encrypted & stored.' : 'Saved.'}</div> : null}
+        {searchParams?.saved ? <div className="muted" style={{ color: '#4ade80', marginBottom: 8 }}>{searchParams.saved === 'admin' ? 'Admin updated.' : searchParams.saved === 'asset' ? 'Asset uploaded.' : searchParams.saved === 'credentials' ? 'Credentials encrypted & stored.' : searchParams.saved === 'build' ? 'Build dispatched — track it in GitHub Actions.' : 'Saved.'}</div> : null}
         {searchParams?.error ? <div className="err">{searchParams.error}</div> : null}
 
         {/* Tenant admin */}
@@ -79,7 +80,7 @@ export default async function TenantDetailPage({ params, searchParams }) {
         </form>
 
         {/* Provision App — store credentials (Apple .p8 / Google Play JSON), KMS-encrypted */}
-        <ProvisionApp tenantId={tenantId} creds={tenant.appCredentials || {}} action={saveCredentials} />
+        <ProvisionApp tenantId={tenantId} creds={tenant.appCredentials || {}} action={saveCredentials} buildAction={buildTenant} />
 
         {/* App assets (icon / splash) — baked into the native build via hydrate */}
         <div className="card">

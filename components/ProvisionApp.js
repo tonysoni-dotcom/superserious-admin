@@ -25,9 +25,10 @@ function StatusPill({ ok, label }) {
   );
 }
 
-export default function ProvisionApp({ tenantId, creds = {}, action }) {
+export default function ProvisionApp({ tenantId, creds = {}, action, buildAction }) {
   const apple = creds.apple;
   const google = creds.google;
+  const canBuild = !!apple || !!google;
 
   return (
     <div className="card">
@@ -112,6 +113,29 @@ export default function ProvisionApp({ tenantId, creds = {}, action }) {
           <input id="googleJson" name="googleJson" type="file" accept="application/json,.json" />
           <div style={{ marginTop: 10 }}><SubmitButton pendingText="Encrypting…">Save Google credentials</SubmitButton></div>
         </form>
+      </div>
+
+      {/* ---------- Build & Submit ---------- */}
+      <div style={{ borderTop: '1px solid #22232b', paddingTop: 12, marginTop: 16 }}>
+        <div style={{ fontWeight: 600, marginBottom: 4 }}>Build &amp; Submit</div>
+        {canBuild ? (
+          <>
+            <div className="muted" style={{ marginBottom: 8 }}>
+              Runs a real EAS build with the client's credentials and uploads to their store — no local steps.
+            </div>
+            <form action={buildAction}>
+              <label htmlFor="platform">Platform</label>
+              <select id="platform" name="platform" defaultValue="ios">
+                <option value="ios" disabled={!apple}>iOS{apple ? '' : ' (needs Apple creds)'}</option>
+                <option value="android" disabled={!google}>Android{google ? '' : ' (needs Google creds)'}</option>
+                <option value="all" disabled={!apple || !google}>Both</option>
+              </select>
+              <div style={{ marginTop: 10 }}><SubmitButton pendingText="Dispatching…">Build &amp; Submit</SubmitButton></div>
+            </form>
+          </>
+        ) : (
+          <div className="muted">Provision at least one platform above to enable builds.</div>
+        )}
       </div>
     </div>
   );

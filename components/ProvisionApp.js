@@ -61,6 +61,7 @@ export default function ProvisionApp({ tenantId, creds = {}, action, buildAction
           <div className="muted" style={{ marginBottom: 8 }}>
             Stored — Key ID <b>{apple.keyId}</b> · Issuer <b>{apple.issuerId}</b>
             {apple.teamId ? <> · Team <b>{apple.teamId}</b></> : ''}
+            {apple.ascAppId ? <> · App ID <b>{apple.ascAppId}</b></> : ''}
             {apple.updatedAt ? ` · updated ${new Date(apple.updatedAt).toLocaleDateString()}` : ''}. Upload again to replace.
           </div>
         ) : null}
@@ -78,7 +79,9 @@ export default function ProvisionApp({ tenantId, creds = {}, action, buildAction
           </div>
           <label htmlFor="teamId" style={{ marginTop: 8 }}>Apple Team ID <span className="muted">(client's Developer Membership page — 10 chars)</span></label>
           <input id="teamId" name="teamId" placeholder="6WUS3V9R27" defaultValue={apple?.teamId || ''} />
-          <label htmlFor="p8" style={{ marginTop: 8 }}>.p8 API key file</label>
+          <label htmlFor="ascAppId" style={{ marginTop: 8 }}>App Store Connect App ID <span className="muted">(numeric — set after the app record exists; needed to auto-submit)</span></label>
+          <input id="ascAppId" name="ascAppId" placeholder="6743210987" defaultValue={apple?.ascAppId || ''} />
+          <label htmlFor="p8" style={{ marginTop: 8 }}>.p8 API key file <span className="muted">(only when first uploading / replacing the key)</span></label>
           <input id="p8" name="p8" type="file" accept=".p8,application/x-pem-file,text/plain" />
           <div style={{ marginTop: 10 }}><SubmitButton pendingText="Encrypting…">Save Apple credentials</SubmitButton></div>
         </form>
